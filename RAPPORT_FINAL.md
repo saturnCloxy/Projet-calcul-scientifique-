@@ -187,6 +187,27 @@ Nagatsu et al., qui contrôle le sens de déstabilisation en 2D (le front est d�
 sens, stabilisé dans l'autre). En 1D, on en voit la manifestation par la position de la zone
 colmatée — un pont direct entre votre projet et l'article de référence.
 
+### 5.7 Comparaison de plusieurs lois de réaction : effet du seuil de sursaturation
+
+La mission demandait de comparer plusieurs réactions chimiques. Nous comparons la loi de base
+r = Da·ab (Nagatsu, précipitation dès le contact) à une loi de sursaturation r = Da(ab − K̃)₊
+(production nulle tant que le produit ionique reste sous le seuil K̃ = K_sp/A₀², adaptée à BaSO₄).
+Calculs identiques par ailleurs (Da = 5, γ = 10, Pe = 50, mode Δp, t = 2) — `figs/fig9_reactions.png` :
+
+| Loi | Q(T)/u₀ | c_max | ∫c dx |
+|---|---|---|---|
+| r = Da·ab (base) | 0,083 | 0,353 | 0,190 |
+| r = Da(ab − 0,02)₊ | 0,157 | 0,255 | 0,161 |
+| r = Da(ab − 0,10)₊ | 0,525 | 0,072 | 0,064 |
+
+Le seuil de sursaturation **atténue fortement le colmatage** : à K̃ = 0,1, la réaction n'opère que
+dans les zones où le mélange est assez concentré, la précipitation est divisée par ~3, et le débit
+final est 6 fois plus grand. La loi de vitesse choisie n'est donc pas un détail : elle contrôle
+quantitativement la dynamique de colmatage, ce qui justifie l'effort d'utiliser une loi réaliste
+(K̃, ordre n) pour BaSO₄ (§7). Cette étude constitue la version 1D de la « comparaison entre
+plusieurs réactions chimiques » ; comparer d'autres couples (ordres 1, n > 2) se fait en changeant
+une seule ligne du terme source.
+
 ## 6. Discussion : ce que le 1D permet — et ne permet pas
 
 **Le 1D permet** (tout ce qui précède) : dynamique et position du front de précipitation,
@@ -280,4 +301,4 @@ notre simulation en est le prérequis quantitatif et l'état initial de la versi
 ---
 
 *Annexes : notebook complet exécuté (`projet_1D_precipitation.ipynb`), code source (`poro1d.py`,
-`experiments.py`), figures (`figs/fig1`–`fig8`).*
+`experiments.py`, `reactions_seuil.py`), figures (`figs/fig1`–`fig9`).*
