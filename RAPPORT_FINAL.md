@@ -224,6 +224,46 @@ doigt, etc. — est **intrinsèquement bidimensionnel**. Toute présentation 1D 
 le fingering » serait une erreur scientifique ; la 1D en est le **prérequis quantitatif** : profils
 de perméabilité, temps de formation de la bande, jeux de paramètres à injecter dans la version 2D.
 
+## 7bis. Extension 2D préliminaire : vers la reproduction de Nagatsu et al. (2014)
+
+**Contexte.** Aucun code public n'existe pour l'article (PRL 113, 024502 — étude expérimentale
+en cellule de Hele-Shaw avec injection radiale à débit constant, simulations numériques maison
+non publiées). Nous avons donc développé notre propre solveur 2D (`poro2d.py`), extension directe
+du code 1D : Darcy 2D incompressible (matrice creuse 5 points, factorisation LU à chaque pas,
+moyenne harmonique, périodicité transversale), transport réactif upwind, réaction exacte,
+splitting de Strang, et deux modes hydrauliques : pression imposée ou **débit imposé** (le mode
+de l'expérience).
+
+**Validations calculées du solveur 2D** :
+1. k uniforme → u = u₀ partout (exact) ;
+2. k bipartite (1 puis 0,1) → débit = 0,178, à comparer à la valeur analytique des résistances
+   en série 0,178 ✓ ;
+3. bouchon localisé (k = 0,007) → l'écoulement le contourne : u_x = 1,11 à côté du bouchon
+   (fig. 10) ;
+4. **test linéaire d'instabilité** : une bande colmatée dont le bord amont est ondulé
+   sinusoïdalement focalise l'écoulement dans les protubérances : u_x = 1,34 contre 0,74 dans
+   les creux (fig. 11) — **le mécanisme de rétroaction positive de Nagatsu est présent et
+   quantifié dans notre solveur**.
+
+**Reproduction dynamique complète : non obtenue à ce stade — et voici pourquoi (diagnostic
+physique documenté)**. Les simulations dynamiques explorées (Pe de 10 à 1000, Da de 10 à 100,
+γ de 10 à 20) évoluent vers des états *stables* pour des raisons physiques identifiables :
+- à grand Pe, le réactif résident B est balayé vers la sortie avant de précipiter (moins de 5 %
+  de B converti), le dépôt est faible et le gradient de mobilité le long de l'écoulement est
+  *favorable* (k croissant vers l'aval) : configuration stable ;
+- à petit Pe, le dépôt s'étale sur tout le domaine balayé (gradient favorable également) ;
+- le régime de l'article — **bande mince localisée au front, alimentée en continu par la
+  dispersion, se déplaçant avec un gradient de mobilité adverse** — occupe un coin étroit de
+  l'espace des paramètres (Pe·Da ajusté, dispersion anisotrope, géométrie radiale où u ~ 1/r
+  ralentit le front), que nous n'avons pas atteint dans le budget de calcul de ce projet.
+
+**Conclusion honnête** : le solveur 2D est validé et le mécanisme d'instabilité y est démontré
+quantitativement (fig. 10-11) ; la reproduction dynamique complète des doigts de précipitation
+demande (i) une géométrie radiale, (ii) une réaction quasi instantanée avec dispersion
+dominante, (iii) des runs longs (diffusion implicite recommandée pour lever la contrainte
+Δt ≤ Δx²/D). C'est une perspective clairement formulée, pas un résultat acquis — et c'est
+exactement la discussion à avoir avec le professeur pour une suite du projet.
+
 ## 7. Application au cas réel Ba²⁺ + SO₄²⁻ → BaSO₄(s)
 
 **Intérêt** : réaction quasi irréversible (K_sp ≈ 10⁻¹⁰), problème industriel documenté (colmatage
@@ -301,4 +341,4 @@ notre simulation en est le prérequis quantitatif et l'état initial de la versi
 ---
 
 *Annexes : notebook complet exécuté (`projet_1D_precipitation.ipynb`), code source (`poro1d.py`,
-`experiments.py`, `reactions_seuil.py`), figures (`figs/fig1`–`fig9`).*
+`experiments.py`, `reactions_seuil.py`), figures (`figs/fig1`–`fig11`, dont `fig10`–`fig11` pour l'extension 2D `poro2d.py`).*
